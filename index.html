@@ -1,28 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>ChromeSports</title>
-<style>body{margin:0;background:#0a0a0f;color:#fff;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh}#s{opacity:.7}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChromeSports</title>
+  <script>
+    // Prefer latest full SPA if present, else legacy upload
+    fetch('./chromesports.html', { method: 'HEAD' })
+      .then(function(r) {
+        location.replace(r.ok ? './chromesports.html' : './chromesports%20(2).html');
+      })
+      .catch(function() {
+        location.replace('./chromesports%20(2).html');
+      });
+  </script>
 </head>
-<body>
-<p id="s">Cargando ChromeSports…</p>
-<script>
-(async function(){
-  try {
-    const [a,b] = await Promise.all([
-      fetch('./cs_p1.html').then(r=>r.text()),
-      fetch('./cs_p2.html').then(r=>r.text())
-    ]);
-    document.open();
-    document.write(a+b);
-    document.close();
-  } catch(e) {
-    document.getElementById('s').textContent = 'Error cargando. Prueba chromesports.html';
-    console.error(e);
-  }
-})();
-</script>
+<body style="margin:0;background:#0a0a0f;color:#fff;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh">
+  <p>Cargando ChromeSports…</p>
 </body>
 </html>
