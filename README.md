@@ -1,4 +1,4 @@
-# Frank-Ocean / ChromeSports
+#  ChromeSports
 
 SPA de deportes (fútbol, basket, etc.) lista para Cloudflare Pages.
 
